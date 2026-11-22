@@ -1,8 +1,47 @@
 # Inventory Management System
 
-A RESTful backend application developed for **Assignment 3 – Web Development III (Unit 3)** using Node.js, Express.js, MongoDB, Mongoose, and dotenv.
+A RESTful Inventory Management System built using **Node.js, Express.js, MongoDB, and Mongoose**. The application provides APIs for managing products, tracking inventory, handling stock operations, generating inventory reports, and performing advanced product filtering.
 
-The system provides APIs for product management, inventory tracking, stock operations, filtering, sorting, pagination, and inventory reports.
+## Overview
+
+The Inventory Management System is a backend application designed to simplify product and inventory management through a structured REST API.
+
+It supports complete product lifecycle management, including product creation, retrieval, updates, deletion, stock replenishment, and sales processing.
+
+The application also provides advanced querying capabilities such as category filtering, keyword search, price filtering, sorting, and pagination.
+
+## Key Features
+
+### Product Management
+- Create new products.
+- Retrieve all products.
+- Retrieve individual products using their unique ID.
+- Update existing product information.
+- Delete products.
+
+### Inventory Management
+- Restock existing products.
+- Record product sales.
+- Automatically update available stock.
+- Prevent stock quantities from becoming negative.
+- Generate low-stock reports.
+- Generate category-wise inventory summaries.
+
+### Advanced Querying
+- Search products by name.
+- Filter products by category.
+- Filter products using minimum and maximum prices.
+- Sort products by supported fields.
+- Implement pagination for product listings.
+
+### Data Validation and Error Handling
+- Required field validation.
+- Product data validation.
+- Unique SKU validation.
+- Invalid product ID handling.
+- Missing product handling.
+- Centralized error handling.
+- JSON-based API responses.
 
 ## Technology Stack
 
@@ -14,24 +53,12 @@ The system provides APIs for product management, inventory tracking, stock opera
 | Mongoose | Database modeling and validation |
 | dotenv | Environment variable management |
 | Postman | API testing |
+| Git | Version control |
+| GitHub | Source code hosting |
 
-## Features
+## Project Architecture
 
-- Create, retrieve, update, and delete products.
-- Product schema validation.
-- Unique SKU validation.
-- Retrieve all products.
-- Search products by name.
-- Filter products by category and price.
-- Sort product records.
-- Pagination support.
-- Restock products.
-- Record sales and update stock.
-- Prevent stock from becoming negative during sales.
-- Generate low-stock reports.
-- Generate category-wise inventory summaries.
-- Centralized error handling.
-- JSON-based REST API responses.
+The application follows a modular backend architecture that separates database configuration, business logic, data models, middleware, and API routes.
 
 ## Project Structure
 
@@ -39,11 +66,37 @@ The system provides APIs for product management, inventory tracking, stock opera
 inventory-management-system/
 │
 ├── config/
+│   └── Database configuration
+│
 ├── controllers/
+│   └── Product and inventory logic
+│
 ├── middleware/
+│   └── Request and error handling
+│
 ├── models/
+│   └── Product schema and validation
+│
 ├── routes/
+│   └── API route definitions
+│
 ├── screenshots/
+│   ├── 01-create-product.png.jpeg
+│   ├── 02-get-all-products.png.jpeg
+│   ├── 03-get-product-by-id.png.jpeg
+│   ├── 04-update-product.png.jpeg
+│   ├── 05-restock-product.png.jpeg
+│   ├── 06-sale-product.png.jpeg
+│   ├── 07-delete-product.png.jpeg
+│   ├── 08-low-stock-report.png.jpeg
+│   ├── 09-category-summary.png.jpeg
+│   ├── 10-filter-category.png.jpeg
+│   ├── 11-search-product.png.jpeg
+│   ├── 12-price-filter.png.jpeg
+│   ├── 13-sorting.png.jpeg
+│   ├── 14-pagination.png.jpeg
+│   ├── 15-validation-test.png.jpeg
+│   └── 16-duplicate-sku.png.jpeg
 │
 ├── .gitignore
 ├── package.json
@@ -52,13 +105,17 @@ inventory-management-system/
 └── README.md
 ```
 
-## Installation and Setup
+## Getting Started
 
 ### Prerequisites
 
+Make sure the following tools are installed:
+
 - Node.js 18 or later
-- MongoDB running locally or MongoDB Atlas
 - npm
+- MongoDB Atlas or a locally running MongoDB server
+- Postman
+- Visual Studio Code
 
 ### 1. Clone the Repository
 
@@ -66,7 +123,7 @@ inventory-management-system/
 git clone https://github.com/aradhana-bit/inventory-management-system.git
 ```
 
-### 2. Navigate to the Project
+### 2. Navigate to the Project Directory
 
 ```bash
 cd inventory-management-system
@@ -80,9 +137,9 @@ npm install
 
 ### 4. Configure Environment Variables
 
-Create a `.env` file in the project root directory.
+Create a `.env` file in the root directory.
 
-Add your MongoDB connection details:
+Add the following configuration:
 
 ```env
 PORT=5000
@@ -90,7 +147,7 @@ MONGODB_URI=mongodb://127.0.0.1:27017/inventory_management
 LOW_STOCK_THRESHOLD=5
 ```
 
-For MongoDB Atlas, use your Atlas connection string as `MONGODB_URI`.
+For MongoDB Atlas, replace the local MongoDB URI with your Atlas connection string.
 
 ### 5. Start the Development Server
 
@@ -98,31 +155,43 @@ For MongoDB Atlas, use your Atlas connection string as `MONGODB_URI`.
 npm run dev
 ```
 
-### 6. Check the API
+### 6. Access the Application
 
-Open:
+The API server runs at:
 
 ```text
 http://localhost:5000
 ```
 
-## Product Schema
+Use Postman to interact with the API endpoints.
+
+## Product Data Model
+
+The application uses a MongoDB collection to store product information.
+
+### Product Schema
 
 | Field | Description |
 |---|---|
-| `name` | Required string, 2–100 characters |
-| `description` | Optional string, maximum 500 characters |
-| `category` | Required string |
-| `price` | Required number, minimum 0 |
-| `quantity` | Required non-negative whole number |
-| `sku` | Required unique string, stored uppercase |
-| `supplier` | Optional string |
-| `createdAt` | Automatically generated timestamp |
-| `updatedAt` | Automatically generated timestamp |
+| name | Product name (required, 2–100 characters) |
+| description | Product description (optional, maximum 500 characters) |
+| category | Product category (required) |
+| price | Product price (required, minimum 0) |
+| quantity | Available stock (required, non-negative integer) |
+| sku | Unique product identifier, stored in uppercase |
+| supplier | Supplier information (optional) |
+| createdAt | Automatically generated creation timestamp |
+| updatedAt | Automatically generated update timestamp |
 
-## API Endpoints
+## API Documentation
 
-### Product Management
+**Base URL**
+
+```text
+http://localhost:5000
+```
+
+### 1. Product Management Endpoints
 
 | HTTP Method | Endpoint | Description |
 |---|---|---|
@@ -131,10 +200,15 @@ http://localhost:5000
 | GET | `/api/products/:id` | Retrieve a product by ID |
 | PUT | `/api/products/:id` | Update product details |
 | DELETE | `/api/products/:id` | Delete a product |
+
+### 2. Inventory Operations
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
 | PATCH | `/api/products/:id/restock` | Increase product stock |
 | PATCH | `/api/products/:id/sale` | Record a sale and decrease stock |
 
-### Inventory Reports
+### 3. Inventory Reports
 
 | HTTP Method | Endpoint | Description |
 |---|---|---|
@@ -146,6 +220,8 @@ http://localhost:5000
 ### 1. Create Product
 
 **POST** `/api/products`
+
+Request Body:
 
 ```json
 {
@@ -163,13 +239,19 @@ http://localhost:5000
 
 **GET** `/api/products`
 
+Retrieves the available product records.
+
 ### 3. Retrieve Product by ID
 
 **GET** `/api/products/PRODUCT_ID`
 
+Replace `PRODUCT_ID` with the actual MongoDB document ID.
+
 ### 4. Update Product
 
 **PUT** `/api/products/PRODUCT_ID`
+
+Request Body:
 
 ```json
 {
@@ -182,15 +264,21 @@ http://localhost:5000
 
 **PATCH** `/api/products/PRODUCT_ID/restock`
 
+Request Body:
+
 ```json
 {
   "quantity": 10
 }
 ```
 
+Adds the specified quantity to the existing stock.
+
 ### 6. Record a Sale
 
 **PATCH** `/api/products/PRODUCT_ID/sale`
+
+Request Body:
 
 ```json
 {
@@ -198,142 +286,225 @@ http://localhost:5000
 }
 ```
 
+Records the sale and decreases the available inventory.
+
 The sale operation uses a conditional database update to prevent stock from becoming negative.
 
 ### 7. Delete Product
 
 **DELETE** `/api/products/PRODUCT_ID`
 
-### 8. Filter Products
+Deletes the specified product.
 
-```text
+## Filtering, Searching and Sorting
+
+The application supports query parameters for retrieving products efficiently.
+
+### Filter by Category
+
+```http
 GET /api/products?category=Accessories
 ```
 
-### 9. Search Products
+### Search Products by Name
 
-```text
+```http
 GET /api/products?search=wireless
 ```
 
-### 10. Filter by Price Range
+### Filter by Price Range
 
-```text
+```http
 GET /api/products?minPrice=200&maxPrice=2000
 ```
 
-### 11. Sort Products
+### Sort Products
 
-```text
+```http
 GET /api/products?sort=price&order=asc
 ```
 
-### 12. Pagination
+Supported sorting fields:
 
-```text
+- name
+- price
+- quantity
+- category
+- createdAt
+
+Supported order values:
+
+- asc
+- desc
+
+### Pagination
+
+```http
 GET /api/products?page=1&limit=5
 ```
 
-Allowed sort fields: `name`, `price`, `quantity`, `category`, `createdAt`.
+Allows product records to be retrieved in smaller pages.
 
-Allowed order values: `asc`, `desc`.
+## Inventory Reports
 
-### 13. Low-Stock Report
+### Low-Stock Report
 
-```text
+```http
 GET /api/reports/low-stock?threshold=10
 ```
 
-The default threshold is configured through `LOW_STOCK_THRESHOLD`, or 5 if not configured.
+Retrieves products whose available stock meets the configured low-stock condition.
 
-### 14. Category-Wise Summary
+The default threshold is controlled by `LOW_STOCK_THRESHOLD`, which defaults to 5 when not configured.
 
-```text
+### Category-Wise Inventory Summary
+
+```http
 GET /api/reports/category-summary
 ```
 
-The aggregation report returns:
+The aggregation report provides:
 
-- Product count.
-- Total available units.
+- Total number of products in each category.
+- Total available inventory units.
 - Total inventory value.
 - Average product price.
 
-## Postman API Testing
+## Application Screenshots
 
-The APIs are tested using Postman. The screenshots below document the request methods, responses, and API operations.
+The following screenshots demonstrate the API functionality and testing results of the Inventory Management System.
 
-### Product Management
+### 1. Product Management
 
-| Test Case | Screenshot |
-|---|---|
-| Create Product | `01-create-product.png` |
-| Get All Products | `02-get-all-products.png` |
-| Get Product by ID | `03-get-product-by-id.png` |
-| Update Product | `04-update-product.png` |
-| Restock Product | `05-restock-product.png` |
-| Record a Sale | `06-sale-product.png` |
-| Delete Product | `07-delete-product.png` |
+**Create Product**
 
-### Reports and Additional Testing
+![Create Product](screenshots/01-create-product.png.jpeg)
 
-| Test Case | Screenshot |
-|---|---|
-| Low-Stock Report | `08-low-stock-report.png` |
-| Category Summary | `09-category-summary.png` |
-| Category Filtering | `10-filter-category.png` |
-| Product Search | `11-search-product.png` |
-| Price Filtering | `12-price-filter.png` |
-| Sorting | `13-sorting.png` |
-| Pagination | `14-pagination.png` |
-| Product Validation | `15-validation-test.png` |
-| Duplicate SKU Validation | `16-duplicate-sku.png` |
+**Retrieve All Products**
 
-All Postman screenshots are maintained in the `screenshots/` directory.
+![Get All Products](screenshots/02-get-all-products.png.jpeg)
 
-## Testing Workflow
+**Retrieve Product by ID**
 
-1. Create multiple products.
-2. Retrieve all products.
-3. Test category filtering.
-4. Test product search.
-5. Test price filtering.
-6. Test sorting and pagination.
-7. Retrieve a product by ID.
-8. Update product details.
-9. Restock a product.
-10. Record a sale.
-11. Test stock validation.
-12. Delete a product.
-13. Generate the low-stock report.
-14. Generate the category-wise summary.
-15. Test invalid product data.
-16. Test duplicate SKU validation.
+![Get Product by ID](screenshots/03-get-product-by-id.png.jpeg)
+
+**Update Product**
+
+![Update Product](screenshots/04-update-product.png.jpeg)
+
+### 2. Inventory Operations
+
+**Restock Product**
+
+![Restock Product](screenshots/05-restock-product.png.jpeg)
+
+**Record Product Sale**
+
+![Sale Product](screenshots/06-sale-product.png.jpeg)
+
+**Delete Product**
+
+![Delete Product](screenshots/07-delete-product.png.jpeg)
+
+**Low-Stock Report**
+
+![Low Stock Report](screenshots/08-low-stock-report.png.jpeg)
+
+### 3. Filtering and Analytics
+
+**Category Summary**
+
+![Category Summary](screenshots/09-category-summary.png.jpeg)
+
+**Filter Products by Category**
+
+![Filter Category](screenshots/10-filter-category.png.jpeg)
+
+**Search Products**
+
+![Search Product](screenshots/11-search-product.png.jpeg)
+
+**Filter Products by Price**
+
+![Price Filter](screenshots/12-price-filter.png.jpeg)
+
+**Product Sorting**
+
+![Sorting](screenshots/13-sorting.png.jpeg)
+
+**Pagination**
+
+![Pagination](screenshots/14-pagination.png.jpeg)
+
+### 4. Validation and Error Handling
+
+**Product Validation**
+
+![Validation Test](screenshots/15-validation-test.png.jpeg)
+
+**Duplicate SKU Validation**
+
+![Duplicate SKU](screenshots/16-duplicate-sku.png.jpeg)
+
+## Testing
+
+The application APIs can be tested using Postman.
+
+The testing workflow covers:
+
+1. Creating products.
+2. Retrieving all products.
+3. Retrieving individual products.
+4. Updating product details.
+5. Deleting products.
+6. Restocking inventory.
+7. Recording product sales.
+8. Testing category filtering.
+9. Testing product search.
+10. Testing price filtering.
+11. Testing sorting and pagination.
+12. Generating low-stock reports.
+13. Generating category-wise summaries.
+14. Testing invalid product data.
+15. Testing duplicate SKU validation.
 
 ## Error Handling
 
-- Schema-based product validation.
-- Duplicate SKU handling.
-- Invalid MongoDB ID handling.
-- Missing product handling.
-- Missing route handling.
+The application includes mechanisms to handle common API and database errors:
+
+- Invalid product data.
+- Duplicate SKU values.
+- Invalid MongoDB document IDs.
+- Products not found.
+- Unsupported routes.
+- Database-related errors.
 - Centralized error middleware.
-- JSON error responses.
 
-## Project Notes
+Errors are returned through structured JSON responses.
 
-- This is a backend-only application.
-- No frontend or admin panel is included.
-- MongoDB is used for persistent data storage.
-- Express.js manages API routes and middleware.
-- Mongoose manages product schemas and validation.
-- The application follows a modular backend architecture.
+## Future Enhancements
+
+Potential improvements to the application include:
+
+- Interactive web-based dashboard.
+- User authentication and role-based access.
+- Admin and staff management.
+- Product image uploads.
+- Supplier management.
+- Inventory transaction history.
+- Automated stock alerts.
+- Exportable inventory reports.
+- Dashboard analytics and visualizations.
+- Automated API testing.
+
+## Author
+
+**Aradhana**
+
+- GitHub: [@aradhana-bit](https://github.com/aradhana-bit)
+- Project Repository: [Inventory Management System](https://github.com/aradhana-bit/inventory-management-system)
 
 ---
 
-## Submitted By
-
-**Name:** Aradhana  
-**Roll Number:** 2501010358
-
-**Assignment:** Web Development III – Assignment 3
+**Inventory Management System**  
+*Efficient inventory tracking and product management through RESTful APIs.*
