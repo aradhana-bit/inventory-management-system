@@ -8,6 +8,8 @@
 
 </div>
 
+**Deployment status:** Pending database configuration. The Render service needs `MONGODB_URI` before the API can connect to MongoDB. No live URL is published yet.
+
 ---
 
 ## Overview
