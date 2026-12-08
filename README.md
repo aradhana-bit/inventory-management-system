@@ -1,5 +1,11 @@
 <div align="center">
 
+<img src="README-BANNER.svg" alt="inventory-management-system — Building ideas into reality" width="100%" />
+
+</div>
+
+<div align="center">
+
 # Inventory Management System
 
 **A RESTful backend for product management, stock operations, filtering, and inventory reporting.**
